@@ -5,11 +5,12 @@ updates:
   schedule:
     interval: daily
   open-pull-requests-limit: 10
-  ignore:
-  - dependency-name: Microsoft.NET.Test.Sdk
-    versions:
-    - 16.8.3
-    - 16.9.1
-  - dependency-name: coverlet.msbuild
-    versions:
-    - 3.0.2
+  groups:
+    # The xUnit packages are released together, and separate pull requests for them conflict.
+    xunit:
+      patterns:
+      - "xunit*"
+- package-ecosystem: github-actions
+  directory: "/"
+  schedule:
+    interval: weekly

@@ -118,7 +118,7 @@ condition by accident.
 
 ### Modern C# where it helps
 
-The library targets .NET 9, so new code can use current language features:
+The library targets .NET 10, so new code can use current language features:
 
 - **Collection expressions** to initialise collections: `private readonly List<string> paths = [];`
   rather than `new List<string>()`. Use them for initialisers, not to end a query: keep
