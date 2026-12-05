@@ -10,8 +10,12 @@ on:
 jobs:
   build:
     name: Build and analyze
-    # Pull requests from forks cannot read SONAR_TOKEN, so analysis would always fail there.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    # Pull requests from forks and from Dependabot cannot read SONAR_TOKEN, so analysis would always
+    # fail there. Dependabot's changes are analysed when they are merged into dev.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
