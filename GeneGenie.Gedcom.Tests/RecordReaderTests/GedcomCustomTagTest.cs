@@ -7,7 +7,8 @@ namespace GeneGenie.Gedcom.Tests.RecordReaderTests;
 
 /// <summary>
 /// Tests for keeping custom tags, the ones starting with an underscore that programs add and the library
-/// doesn't model, so they can be read and are written back when the file is saved (issue #166).
+/// doesn't model, so they can be read and are written back when the file is saved (issue #166). Tags
+/// without an underscore are kept in the same way; see <see cref="GedcomUnknownTagTest"/>.
 /// </summary>
 public sealed class GedcomCustomTagTest : IDisposable
 {

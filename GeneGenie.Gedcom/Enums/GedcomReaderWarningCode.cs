@@ -27,9 +27,10 @@ public enum GedcomReaderWarningCode
 
     /// <summary>
     /// A tag the reader doesn't read where it is, so it and the lines under it were dropped. It may be a
-    /// misspelling or a tag the specification doesn't have, or a valid tag the library doesn't read yet,
-    /// such as the LDS ordinances on a person. Custom tags, which start with an underscore, are kept, so
-    /// they aren't reported.
+    /// misspelling, a tag the specification doesn't have, or a valid tag the library doesn't read yet. Only
+    /// tags that couldn't be kept are reported with this code, such as one below a line the reader does
+    /// read, a top-level record without an id, or a lone CONT or CONC line. Unknown tags that were kept are
+    /// reported as <see cref="UnknownTagKept"/> instead.
     /// </summary>
     UnknownTag,
 
@@ -65,4 +66,16 @@ public enum GedcomReaderWarningCode
     /// A line couldn't be parsed, such as one with an id longer than GEDCOM allows. The file fails to load.
     /// </summary>
     ParseError,
+
+    /// <summary>
+    /// A tag the reader doesn't read where it is, but which was kept with the lines under it and is written
+    /// back when the file is saved (issue #188). It may be a tag the specification doesn't have, such as
+    /// MacFamilyTree's MRCI on a family, or a valid tag the library doesn't read yet, such as the LDS
+    /// ordinances on a person. Tags directly under a record are kept in
+    /// <see cref="GedcomRecord.CustomTags"/>, and top-level records with an id in
+    /// <see cref="GedcomDatabase.UserDefinedRecords"/>. Nothing was lost, so code that only cares about
+    /// lost data can ignore this code. Custom tags, which start with an underscore, are kept the same way
+    /// but aren't reported.
+    /// </summary>
+    UnknownTagKept,
 }

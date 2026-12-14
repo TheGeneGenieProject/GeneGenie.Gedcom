@@ -8,6 +8,8 @@ namespace GeneGenie.Gedcom;
 /// <summary>
 /// A custom tag, one starting with an underscore that a program added and the library doesn't model, kept
 /// with every line under it so it can be read and is written back when the file is saved (issue #166).
+/// Tags without an underscore that the reader doesn't read where they are, such as MacFamilyTree's MRCI on
+/// a family, are kept in the same way (issue #188).
 /// Find them in <see cref="GedcomRecord.CustomTags"/> and, for top-level records, in
 /// <see cref="GedcomDatabase.UserDefinedRecords"/>.
 /// </summary>
