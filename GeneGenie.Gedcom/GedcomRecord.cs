@@ -137,8 +137,8 @@ public abstract class GedcomRecord
     /// </summary>
     /// <remarks>
     /// <para>
-    /// Tags without an underscore that the reader doesn't read where they are, such as MacFamilyTree's MRCI
-    /// on a family or a DATE directly under a source, are listed here too (issue #188). They aren't valid
+    /// Tags without an underscore that the reader doesn't read where they are, such as MacFamilyTree's DEED
+    /// on a person or a DATE directly under a source, are listed here too (issue #188). They aren't valid
     /// GEDCOM, so the reader also reports them as <see cref="GedcomReaderWarningCode.UnknownTagKept"/>. A lone
     /// CONT or CONC line isn't kept, because it would be written back away from the line it continues.
     /// </para>

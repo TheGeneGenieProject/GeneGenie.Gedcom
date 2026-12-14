@@ -1892,6 +1892,11 @@ public class GedcomRecordReader
                     parseState.Records.Push(familyEvent);
 
                     break;
+                case "MRCI": // Non-standard civil marriage, written by MacFamilyTree (issue #188).
+                    familyEvent = familyRecord.AddNewEvent(GedcomEventType.MRCI);
+                    parseState.Records.Push(familyEvent);
+
+                    break;
                 case "MARL":
 
                     // event

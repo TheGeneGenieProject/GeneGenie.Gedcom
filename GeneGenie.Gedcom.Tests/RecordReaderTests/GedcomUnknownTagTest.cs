@@ -7,8 +7,8 @@ namespace GeneGenie.Gedcom.Tests.RecordReaderTests;
 
 /// <summary>
 /// Tests for keeping tags the reader doesn't read that don't start with an underscore, such as
-/// MacFamilyTree's MRCI and LABL. They aren't valid GEDCOM, but real files have them, and dropping them
-/// lost data, such as the only marriage of many families (issue #188).
+/// MacFamilyTree's DEED and LABL. They aren't valid GEDCOM, but real files have them, and dropping them
+/// lost data (issue #188).
 /// </summary>
 public sealed class GedcomUnknownTagTest : IDisposable
 {
@@ -30,7 +30,7 @@ public sealed class GedcomUnknownTagTest : IDisposable
 
         var database = GedcomRecordReader.CreateReader(path).Database;
 
-        Assert.Equal("12 MAY 1900", database.Families.Single().CustomTags.Single(tag => tag.Tag == "MRCI").Children.Single(child => child.Tag == "DATE").Value);
+        Assert.Equal("12 MAY 1900", database.Families.Single().CustomTags.Single(tag => tag.Tag == "FOO").Children.Single(child => child.Tag == "DATE").Value);
     }
 
     /// <summary>
@@ -95,7 +95,7 @@ public sealed class GedcomUnknownTagTest : IDisposable
     /// </summary>
     /// <param name="line">A line from the example, with its level.</param>
     [Theory]
-    [InlineData("1 MRCI")]
+    [InlineData("1 FOO")]
     [InlineData("2 DATE 12 MAY 1900")]
     [InlineData("2 PLAC Springfield")]
     [InlineData("1 DATE 1890")]
@@ -168,7 +168,7 @@ public sealed class GedcomUnknownTagTest : IDisposable
 
         var lines = File.ReadAllLines(SaveTo(reloaded));
 
-        Assert.Single(lines, line => line == "1 MRCI");
+        Assert.Single(lines, line => line == "1 FOO");
     }
 
     /// <summary>
@@ -226,7 +226,7 @@ public sealed class GedcomUnknownTagTest : IDisposable
 
         var reader = GedcomRecordReader.CreateReader(path);
 
-        Assert.Contains(reader.Warnings, warning => warning.Code == GedcomReaderWarningCode.UnknownTagKept && warning.Message.Contains("MRCI"));
+        Assert.Contains(reader.Warnings, warning => warning.Code == GedcomReaderWarningCode.UnknownTagKept && warning.Message.Contains("FOO"));
     }
 
     private static IEnumerable<string> Example()
@@ -240,7 +240,7 @@ public sealed class GedcomUnknownTagTest : IDisposable
             "1 FAMS @F1@",
             "0 @F1@ FAM",
             "1 HUSB @I1@",
-            "1 MRCI",
+            "1 FOO",
             "2 DATE 12 MAY 1900",
             "2 PLAC Springfield",
             "0 @S1@ SOUR",

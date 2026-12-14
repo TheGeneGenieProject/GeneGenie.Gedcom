@@ -70,7 +70,7 @@ public enum GedcomReaderWarningCode
     /// <summary>
     /// A tag the reader doesn't read where it is, but which was kept with the lines under it and is written
     /// back when the file is saved (issue #188). It may be a tag the specification doesn't have, such as
-    /// MacFamilyTree's MRCI on a family, or a valid tag the library doesn't read yet, such as the LDS
+    /// MacFamilyTree's DEED on a person, or a valid tag the library doesn't read yet, such as the LDS
     /// ordinances on a person. Tags directly under a record are kept in
     /// <see cref="GedcomRecord.CustomTags"/>, and top-level records with an id in
     /// <see cref="GedcomDatabase.UserDefinedRecords"/>. Nothing was lost, so code that only cares about
