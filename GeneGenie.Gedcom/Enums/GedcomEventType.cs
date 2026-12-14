@@ -301,4 +301,17 @@ public enum GedcomEventType
     /// Custom
     /// </summary>
     Custom,
+
+    // Types the specification doesn't have, but which programs write. They come last, because the
+    // numbers of the types above them mustn't change.
+
+    /// <summary>
+    /// Civil marriage. Not in the GEDCOM specification, but written by MacFamilyTree as MRCI on a family,
+    /// often as the family's only marriage (issue #188).
+    /// </summary>
+    /// <remarks>
+    /// <see cref="GedcomFamilyRecord.Marriage"/> falls back to this when the family has no MARR event.
+    /// It is saved as MRCI, as it was read, so files that follow the specification never gain one.
+    /// </remarks>
+    MRCI,
 }

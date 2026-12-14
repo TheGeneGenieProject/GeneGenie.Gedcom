@@ -20,9 +20,11 @@ public sealed class GedcomReaderWarningTest : IDisposable
         (GedcomReaderWarningCode.DuplicateXref, ["0 @I1@ INDI", "1 NAME Ann /Smith/", "0 @I1@ INDI", "1 NAME Bob /Smith/"], FirstRecordLine + 2),
         (GedcomReaderWarningCode.DuplicateXref, ["0 @1@ INDI", "1 NAME Ann /Smith/", "0 @1@ FAM", "1 WIFE @1@"], FirstRecordLine + 2),
         (GedcomReaderWarningCode.RecordWithoutXref, ["0 _PLAC Somewhere", "1 _PTE @T0@"], FirstRecordLine),
-        (GedcomReaderWarningCode.UnknownTag, ["0 @I1@ INDI", "1 NAME Ann /Smith/", "1 FOOBAR Something"], FirstRecordLine + 2),
-        (GedcomReaderWarningCode.UnknownTag, ["0 @I1@ INDI", "1 NAME Ann /Smith/", "0 @F1@ FAM", "1 WIVE @I1@"], FirstRecordLine + 3),
+        (GedcomReaderWarningCode.UnknownTagKept, ["0 @I1@ INDI", "1 NAME Ann /Smith/", "1 FOOBAR Something"], FirstRecordLine + 2),
+        (GedcomReaderWarningCode.UnknownTagKept, ["0 @I1@ INDI", "1 NAME Ann /Smith/", "0 @F1@ FAM", "1 WIVE @I1@"], FirstRecordLine + 3),
         (GedcomReaderWarningCode.UnknownTag, ["0 SPAM Something"], FirstRecordLine),
+        (GedcomReaderWarningCode.UnknownTagKept, ["0 @L1@ LABL", "1 TITL Brick wall"], FirstRecordLine),
+        (GedcomReaderWarningCode.UnknownTag, ["0 @I1@ INDI", "1 NAME Ann /Smith/", "1 FAMC @F1@", "2 PEDI birth", "3 FOOBAR Something", "0 @F1@ FAM", "1 CHIL @I1@"], FirstRecordLine + 4),
         (GedcomReaderWarningCode.InvalidValue, ["0 @F1@ FAM", "1 NCHI lots"], FirstRecordLine + 1),
         (GedcomReaderWarningCode.MissingRecord, ["0 @I1@ INDI", "1 NAME Ann /Smith/", "1 SOUR @S9@"], FirstRecordLine + 2),
         (GedcomReaderWarningCode.WrongKindOfRecord, ["0 @S1@ SOUR", "1 TITL A source", "0 @F1@ FAM", "1 HUSB @S1@"], FirstRecordLine + 3),
@@ -81,12 +83,26 @@ public sealed class GedcomReaderWarningTest : IDisposable
     }
 
     /// <summary>
-    /// The lines under a tag the reader drops go with it, so they aren't reported again.
+    /// The lines under a tag the reader keeps go with it, so they aren't reported again.
+    /// </summary>
+    [Fact]
+    public void Lines_under_a_kept_tag_are_not_reported_again()
+    {
+        var path = files.Write(TempGedcomFiles.Gedcom("UTF-8", "0 @I1@ INDI", "1 NAME Ann /Smith/", "1 FOOBAR Something", "2 BAZ More", "3 QUX Even more"));
+
+        var reader = GedcomRecordReader.CreateReader(path);
+
+        Assert.Single(reader.Warnings);
+    }
+
+    /// <summary>
+    /// The lines under a tag the reader drops, because it is below a line the reader reads, go with it, so
+    /// they aren't reported again.
     /// </summary>
     [Fact]
     public void Lines_under_a_dropped_tag_are_not_reported_again()
     {
-        var path = files.Write(TempGedcomFiles.Gedcom("UTF-8", "0 @I1@ INDI", "1 NAME Ann /Smith/", "1 FOOBAR Something", "2 BAZ More", "3 QUX Even more"));
+        var path = files.Write(TempGedcomFiles.Gedcom("UTF-8", "0 @I1@ INDI", "1 NAME Ann /Smith/", "1 FAMC @F1@", "2 PEDI birth", "3 FOOBAR Something", "4 BAZ More", "0 @F1@ FAM", "1 CHIL @I1@"));
 
         var reader = GedcomRecordReader.CreateReader(path);
 

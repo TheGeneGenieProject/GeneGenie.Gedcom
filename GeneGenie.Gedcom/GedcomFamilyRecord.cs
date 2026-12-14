@@ -240,27 +240,35 @@ public class GedcomFamilyRecord : GedcomRecord, IEquatable<GedcomFamilyRecord>
     // Util properties to get marriage event
 
     /// <summary>
-    /// Gets the marriage.
+    /// Gets the family's marriage, so it can be read without searching <see cref="Events"/>. This is the
+    /// first MARR event. A family without one falls back to its first civil marriage
+    /// (<see cref="GedcomEventType.MRCI"/>), which MacFamilyTree often writes as a family's only marriage
+    /// (issue #188).
     /// </summary>
     /// <value>
-    /// The marriage.
+    /// The first marriage event, or the first civil marriage if there is none, or <c>null</c> if the
+    /// family has neither.
     /// </value>
     public GedcomFamilyEvent Marriage
     {
         get
         {
-            GedcomFamilyEvent marriage = null;
+            GedcomFamilyEvent civilMarriage = null;
 
             foreach (GedcomFamilyEvent e in events)
             {
                 if (e.EventType == GedcomEventType.MARR)
                 {
-                    marriage = e;
-                    break;
+                    return e;
+                }
+
+                if (e.EventType == GedcomEventType.MRCI && civilMarriage == null)
+                {
+                    civilMarriage = e;
                 }
             }
 
-            return marriage;
+            return civilMarriage;
         }
     }
 

@@ -6,14 +6,17 @@
 namespace GeneGenie.Gedcom;
 
 /// <summary>
-/// A top-level record with a custom tag the library doesn't model, such as the _MTTAG records Ancestry
-/// writes for its tags. It is kept with every line under it, so that it is written back when the file is
-/// saved and custom tags that point to it still find it (issue #166). Listed in
-/// <see cref="GedcomDatabase.UserDefinedRecords"/>.
+/// A top-level record with a tag the library doesn't model, such as the _MTTAG records Ancestry writes for
+/// its tags, or the LABL records MacFamilyTree writes. It is kept with every line under it, so that it is
+/// written back when the file is saved and custom tags that point to it still find it (issues #166 and
+/// #188). Listed in <see cref="GedcomDatabase.UserDefinedRecords"/>.
 /// </summary>
 /// <remarks>
-/// GEDCOM 5.5.1 calls tags that start with an underscore user-defined tags. This is a whole record of
-/// one, unlike <see cref="GedcomCustomTag"/>, which sits under another record. It is unrelated to
+/// GEDCOM 5.5.1 calls tags that start with an underscore user-defined tags. A record whose tag doesn't
+/// start with one isn't valid GEDCOM, but it is kept the same way, and the reader reports it as
+/// <see cref="GedcomReaderWarningCode.UnknownTagKept"/>. If it shares its id with a record the specification
+/// defines, such as a person, it is given a new id and the other record keeps the old one.
+/// This is a whole record, unlike <see cref="GedcomCustomTag"/>, which sits under another record. It is unrelated to
 /// <see cref="GedcomCustomRecord"/>, which the library has long used for custom tags on people and events.
 /// </remarks>
 public class GedcomUserDefinedRecord : GedcomRecord

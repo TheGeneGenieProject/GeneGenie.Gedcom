@@ -72,6 +72,9 @@ public class GedcomEvent : GedcomRecord, IComparable, IComparable<GedcomEvent>, 
 
         // GEDCOM allows custom records, beginning with _
         "_UNKN",
+
+        // Types the specification doesn't have, but which programs write.
+        "MRCI",
     };
 
     private static List<string> typeDescriptions = new List<string>()
@@ -125,6 +128,7 @@ public class GedcomEvent : GedcomRecord, IComparable, IComparable<GedcomEvent>, 
         "Social Security Number",
         "Title",
         "Custom",
+        "Civil Marriage",
     };
 
     /// <summary>
@@ -596,7 +600,10 @@ public class GedcomEvent : GedcomRecord, IComparable, IComparable<GedcomEvent>, 
         GedcomEventType ret = GedcomEventType.GenericEvent;
 
         int i = typeDescriptions.IndexOf(readable);
-        if (i != -1)
+
+        // MRCI isn't a standard type, so an EVEN described as a civil marriage stays an EVEN rather than
+        // being saved with MacFamilyTree's tag.
+        if (i != -1 && (GedcomEventType)i != GedcomEventType.MRCI)
         {
             ret = (GedcomEventType)i;
         }

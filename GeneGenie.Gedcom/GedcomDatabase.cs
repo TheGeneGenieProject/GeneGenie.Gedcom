@@ -142,8 +142,8 @@ public class GedcomDatabase : IEnumerator
     }
 
     /// <summary>
-    /// Gets a list of the top-level records with custom tags the library doesn't model, such as
-    /// Ancestry's _MTTAG records. See <see cref="GedcomUserDefinedRecord"/>.
+    /// Gets a list of the top-level records with tags the library doesn't model, such as Ancestry's _MTTAG
+    /// records or MacFamilyTree's LABL records. See <see cref="GedcomUserDefinedRecord"/>.
     /// </summary>
     public virtual List<GedcomUserDefinedRecord> UserDefinedRecords
     {

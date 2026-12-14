@@ -136,9 +136,17 @@ public abstract class GedcomRecord
     /// back when the file is saved, and tags added here in code are written too (issue #166).
     /// </summary>
     /// <remarks>
+    /// <para>
+    /// Tags without an underscore that the reader doesn't read where they are, such as MacFamilyTree's DEED
+    /// on a person or a DATE directly under a source, are listed here too (issue #188). They aren't valid
+    /// GEDCOM, so the reader also reports them as <see cref="GedcomReaderWarningCode.UnknownTagKept"/>. A lone
+    /// CONT or CONC line isn't kept, because it would be written back away from the line it continues.
+    /// </para>
+    /// <para>
     /// Custom tags the library reads itself, such as _UID on a person, aren't listed here. Nor are custom
     /// tags in the header or in a change date, or below a line that isn't a record of its own, such as one
     /// under a citation's DATA.
+    /// </para>
     /// </remarks>
     public List<GedcomCustomTag> CustomTags
     {
